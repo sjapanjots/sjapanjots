@@ -1,4 +1,4 @@
-"""Draw the 3D contribution cards and rebuild the starred-repo table.
+"""Draw the 3D contribution cards.
 
 Runs in GitHub Actions with GITHUB_TOKEN. `--placeholder` draws empty cards offline.
 """
@@ -6,28 +6,12 @@ import datetime as dt
 import json
 import math
 import os
-import re
 import sys
 import urllib.request
 from pathlib import Path
 
 USER = 'sjapanjots'
 ROOT = Path(__file__).resolve().parent.parent
-
-# First match wins, so keep the specific categories above the broad ones.
-CATEGORIES = [
-    ('ai-agents', '🤖 AI Agents & Coding', 'agent agents mcp claude codex copilot'),
-    ('ai-ml', '🧠 AI & Machine Learning', 'ai llm gpt machine-learning deep-learning neural model rag'),
-    ('security', '🔐 Security & Privacy', 'security privacy auth encryption pentest ctf'),
-    ('data', '🗄 Data & Databases', 'database sql data analytics visualization'),
-    ('devops', '🚀 Systems, Cloud & DevOps', 'docker kubernetes devops cloud linux infrastructure'),
-    ('design', '🎨 UI & Design', 'ui ux design css tailwind icons fonts animation'),
-    ('media', '🎬 Media, Games & 3D', 'video image audio music game games 3d graphics'),
-    ('web', '🧱 Web & Mobile', 'web react nextjs vue svelte android ios flutter frontend backend api'),
-    ('learning', '📚 Learning & Lists', 'awesome tutorial course learn learning roadmap book interview'),
-    ('tools', '⌨️ Developer Tools', 'cli terminal editor git tool tools compiler library'),
-    ('other', '🗂 Everything Else', ''),
-]
 
 THEMES = {
     'dark': ('#131822', '#f4f7fb', '#a8b3c5', '#2a323e',
@@ -127,71 +111,8 @@ def write_cards(days):
         (folder / f'{theme}.svg').write_text(card(days, theme), encoding='utf-8')
 
 
-def starred():
-    repos, page = [], 1
-    while True:
-        batch = api(f'https://api.github.com/users/{USER}/starred?per_page=100&page={page}')
-        repos += [r for r in batch if not r['private']]
-        if len(batch) < 100:
-            return repos
-        page += 1
-
-
-def category(repo):
-    words = set(repo.get('topics') or [])
-    text = f"{repo['name']} {repo.get('description') or ''}".lower()
-    words |= set(re.findall(r'[a-z0-9]+(?:-[a-z0-9]+)*', text))
-    words |= {part for word in words for part in word.split('-')}
-    for slug, _, keywords in CATEGORIES:
-        if words & set(keywords.split()):
-            return slug
-    return 'other'
-
-
-def clean(value):
-    """Make a third-party description safe to place in Markdown."""
-    value = ' '.join((value or '').split())
-    value = value.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-    return re.sub(r'([\\`*_\[\]|])', r'\\\1', value)
-
-
-def write_stars(repos):
-    folder = ROOT / 'docs' / 'stars'
-    folder.mkdir(parents=True, exist_ok=True)
-    groups = {slug: [] for slug, _, _ in CATEGORIES}
-    for repo in repos:
-        groups[category(repo)].append(repo)
-
-    rows = []
-    for slug, title, _ in CATEGORIES:
-        page = folder / f'{slug}.md'
-        members = sorted(groups[slug], key=lambda r: r['full_name'].lower())
-        if not members:
-            page.unlink(missing_ok=True)
-            continue
-        lines = [f"- [{r['full_name']}]({r['html_url']}) — {clean(r.get('description'))}" for r in members]
-        page.write_text(f'# {title}\n\n' + '\n'.join(lines) + '\n', encoding='utf-8')
-        focus = ', '.join(r['name'] for r in sorted(members, key=lambda r: -r['stargazers_count'])[:3])
-        rows.append(f'| [{title}](docs/stars/{slug}.md) | {len(members)} | {clean(focus)} |')
-
-    body = (f'{len(repos):,} public repositories · {len(rows)} categories · '
-            f'[All stars](https://github.com/{USER}?tab=stars)')
-    if rows:
-        body += '\n\n| Category | Repos | Highlights |\n| --- | ---: | --- |\n' + '\n'.join(rows)
-    readme = ROOT / 'README.md'
-    text = readme.read_text(encoding='utf-8')
-    block = f'<!-- starred-repos-start -->\n## ⭐ Starred Repos\n\n{body}\n<!-- starred-repos-end -->'
-    text, found = re.subn(r'<!-- starred-repos-start -->.*?<!-- starred-repos-end -->',
-                          lambda _: block, text, flags=re.S)
-    if found != 1:
-        raise RuntimeError('README.md must contain one starred-repos marker pair')
-    readme.write_text(text, encoding='utf-8')
-
-
 if __name__ == '__main__':
     if '--placeholder' in sys.argv:
         write_cards(empty_calendar())
     else:
-        days, repos = calendar(), starred()  # fetch both before writing anything
-        write_cards(days)
-        write_stars(repos)
+        write_cards(calendar())
