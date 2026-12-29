@@ -1,0 +1,6 @@
+# 🤖 AI Agents & Coding
+
+- [deepset-ai/haystack](https://github.com/deepset-ai/haystack) — Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems.
+- [MemoriLabs/Memori](https://github.com/MemoriLabs/Memori) — Memori is agent-native memory infrastructure. A LLM-agnostic layer that turns agent execution and conversation into structured, persistent state for production systems. Built for enterprise, Memori works with the data infrastructure you already run, no rip-and-replace, and deploys across managed cloud, single-tenant cloud, VPC, and on-premises.
+- [seehiong/ai-knowledge-assistant](https://github.com/seehiong/ai-knowledge-assistant) — AI knowledge assistant using multi-agent processing with context-aware analysis
+- [seehiong/multi-model-chat](https://github.com/seehiong/multi-model-chat) — Multi-Model Chat — Compare responses from multiple AI models side by side in real-time. Supports GPT, Claude, Mistral, and local models (Ollama). Built with React, TypeScript, and Tailwind CSS.

@@ -24,5 +24,17 @@
 <!-- starred-repos-start -->
 ## ⭐ Starred Repos
 
-The list appears here after the first run of the **Update profile** workflow.
+76 public repositories · 9 categories · [All stars](https://github.com/sjapanjots?tab=stars)
+
+| Category | Repos | Highlights |
+| --- | ---: | --- |
+| [🤖 AI Agents & Coding](docs/stars/ai-agents.md) | 4 | haystack, Memori, multi-model-chat |
+| [🧠 AI & Machine Learning](docs/stars/ai-ml.md) | 40 | noteflow, md-editor-pro, ats-buddy |
+| [🔐 Security & Privacy](docs/stars/security.md) | 1 | QuantumCryptographySecurity |
+| [🗄 Data & Databases](docs/stars/data.md) | 9 | text-forge, Analysis-report1, Analysis-report-3 |
+| [🚀 Systems, Cloud & DevOps](docs/stars/devops.md) | 2 | developer-roadmap, docker |
+| [🎨 UI & Design](docs/stars/design.md) | 3 | streamlit-shadcn-ui, Python-Dash, Sample\_Material\_UI |
+| [🎬 Media, Games & 3D](docs/stars/media.md) | 3 | micronaut-llama2, React19-Word-Chain-Game, React\_Image\_Uploader |
+| [🧱 Web & Mobile](docs/stars/web.md) | 7 | swift-calc, react19-vite-starter, React-React\_Login |
+| [🗂 Everything Else](docs/stars/other.md) | 7 | every-programmer-should-know, appwrite-k8s-deployment, BB84 |
 <!-- starred-repos-end -->

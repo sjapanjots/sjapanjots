@@ -1,0 +1,9 @@
+# 🧱 Web & Mobile
+
+- [seehiong/swift-calc](https://github.com/seehiong/swift-calc) — Calculator suite with Standard, Scientific, Graphing, Financial, and Unit Conversion modes. React + TypeScript + Math.js, 123 tests.
+- [StudyTrigger/axios-api](https://github.com/StudyTrigger/axios-api) — This project is a simple RESTful API built using Node.js, Express, and CORS, allowing users to perform CRUD operations (GET, POST, PUT, PATCH, DELETE) on a sample dataset. The API is hosted on Render, making it accessible for students to practice HTTP requests using Axios in their frontend applications.
+- [StudyTrigger/Rating_System_API](https://github.com/StudyTrigger/Rating_System_API) — A simple REST API for managing feedback submissions, approvals, and deletions. Built using \*\*Node.js\*\* and deployed on \*\*Render\*\*.
+- [StudyTrigger/React-React_Login](https://github.com/StudyTrigger/React-React_Login) — A simple and responsive login page built with React. This project demonstrates basic React concepts. Important who learn about react.
+- [StudyTrigger/React-Redux-Sample](https://github.com/StudyTrigger/React-Redux-Sample) — A basic React-Redux project demonstrating the flow of Redux with simple actions: INCREMENT – Increases the count, DECREMENT – Decreases the count The project includes: Redux Store to manage state Actions &amp; Reducers for updating the count React Components connected to the Redux store This serves as a beginner-friendly example to understand how
+- [StudyTrigger/react19-vite-starter](https://github.com/StudyTrigger/react19-vite-starter) — A starter project template for building React 19 applications using Vite.
+- [StudyTrigger/React_Rating_System](https://github.com/StudyTrigger/React_Rating_System) — A full-stack Feedback Management System built with Node.js, React, and MongoDB that allows users to submit feedback with ratings, and admins to review, approve, or delete feedback.
